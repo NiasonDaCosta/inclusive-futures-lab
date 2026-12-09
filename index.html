@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102932">
+  <meta name="description" content="The Inclusive Futures Lab at the University at Albany researches accessible technology, cybersecurity, and ethical AI with people with intellectual and developmental disabilities and their supporters.">
+  <title>Inclusive Futures Lab | UAlbany</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #152e35;
+      --muted: #53686c;
+      --paper: #f5f7f2;
+      --white: #fff;
+      --forest: #12343a;
+      --forest-2: #1c4a4d;
+      --mint: #b9ead9;
+      --lime: #d2f06a;
+      --coral: #f28c69;
+      --line: #d8e2dc;
+      --shadow: 0 24px 70px rgba(19, 49, 52, .14);
+      --radius: 22px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font-size: 16px; line-height: 1.65; }
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--coral); outline-offset: 4px; }
+    .skip-link { position: absolute; left: 1rem; top: -5rem; z-index: 10; background: var(--white); padding: .7rem 1rem; border-radius: 8px; }
+    .skip-link:focus { top: 1rem; }
+    .container { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
+    .site-header { position: sticky; top: 0; z-index: 5; background: rgba(245,247,242,.92); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(21,46,53,.09); }
+    .nav { height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
+    .brand { display: inline-flex; align-items: center; gap: .75rem; text-decoration: none; font-weight: 750; letter-spacing: -.03em; line-height: 1.1; }
+    .brand-mark { width: 38px; height: 38px; border-radius: 13px 13px 13px 4px; display: grid; place-items: center; background: var(--forest); color: var(--lime); font-size: 20px; }
+    .brand small { display: block; font-weight: 550; color: var(--muted); letter-spacing: .02em; font-size: .68rem; margin-top: 4px; }
+    .nav-links { display: flex; align-items: center; gap: 1.65rem; }
+    .nav-links a { font-size: .9rem; font-weight: 650; text-decoration: none; color: #3f565a; }
+    .nav-links a:hover { color: #0a7770; }
+    .nav-cta { background: var(--forest); color: var(--white) !important; padding: .7rem 1rem; border-radius: 999px; }
+    .menu-button { display: none; }
+    .hero { background: var(--forest); color: white; overflow: hidden; position: relative; }
+    .hero::before { content: ""; position: absolute; width: 590px; height: 590px; border: 1px solid rgba(185,234,217,.15); border-radius: 50%; right: -210px; top: -280px; box-shadow: 0 0 0 55px rgba(185,234,217,.025), 0 0 0 110px rgba(185,234,217,.025); }
+    .hero-grid { min-height: 590px; display: grid; grid-template-columns: 1.03fr .97fr; align-items: center; gap: 2rem; position: relative; z-index: 1; padding-block: 74px 82px; }
+    .eyebrow { display: inline-flex; gap: .55rem; align-items: center; text-transform: uppercase; letter-spacing: .16em; font-size: .76rem; font-weight: 750; }
+    .eyebrow::before { content: ""; width: 26px; height: 2px; background: var(--lime); }
+    .hero h1 { font-size: clamp(3.1rem, 6vw, 5.3rem); max-width: 680px; line-height: .99; letter-spacing: -.065em; margin: 1.3rem 0 1.4rem; }
+    .hero h1 em { color: var(--mint); font-style: normal; }
+    .hero-copy { max-width: 570px; color: #d2e4df; font-size: 1.12rem; }
+    .button-row { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2rem; }
+    .button { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: .8rem 1.15rem; border-radius: 999px; font-weight: 750; text-decoration: none; transition: transform .2s ease, background .2s ease; }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { background: var(--lime); color: var(--forest); }
+    .button-ghost { border: 1px solid rgba(255,255,255,.3); color: white; }
+    .hero-art { width: 100%; max-width: 540px; justify-self: end; }
+    .hero-art svg { display: block; width: 100%; height: auto; filter: drop-shadow(0 24px 34px rgba(0,0,0,.18)); }
+    .section { padding-block: 100px; }
+    .section-kicker { color: #18786c; font-size: .76rem; text-transform: uppercase; font-weight: 800; letter-spacing: .16em; margin: 0 0 .8rem; }
+    h2 { color: var(--ink); font-size: clamp(2.3rem, 4.6vw, 3.65rem); line-height: 1.04; letter-spacing: -.055em; margin: 0; }
+    .section-intro { max-width: 700px; color: var(--muted); font-size: 1.08rem; margin: 1.25rem 0 0; }
+    .why-grid { display: grid; grid-template-columns: .86fr 1.14fr; gap: 5rem; align-items: start; }
+    .why-aside { border-left: 2px solid var(--coral); padding: .4rem 0 .4rem 1.3rem; color: #41595d; font-size: 1.12rem; }
+    .why-aside strong { display: block; color: var(--ink); margin-bottom: .6rem; }
+    .principle-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 1rem; margin-top: 2rem; }
+    .principle { background: white; border: 1px solid var(--line); padding: 1.35rem; border-radius: 16px; min-height: 154px; }
+    .principle span { color: #168175; font-weight: 800; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; }
+    .principle p { margin: .55rem 0 0; line-height: 1.4; font-weight: 700; }
+    .research { background: #e8f0e9; }
+    .research-heading { display: flex; align-items: end; justify-content: space-between; gap: 2rem; margin-bottom: 2.5rem; }
+    .research-heading .section-intro { max-width: 410px; margin: 0; }
+    .focus-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; }
+    .focus-card { background: var(--white); border-radius: 18px; padding: 1.4rem; min-height: 290px; border: 1px solid rgba(18,52,58,.08); display: flex; flex-direction: column; }
+    .focus-icon { width: 50px; height: 50px; display: grid; place-items: center; background: #e7f5ec; color: #176d63; border-radius: 15px; margin-bottom: 1.25rem; }
+    .focus-icon svg { width: 24px; height: 24px; }
+    .focus-card h3 { margin: 0; font-size: 1.2rem; line-height: 1.2; letter-spacing: -.025em; }
+    .focus-card p { color: var(--muted); font-size: .94rem; margin: .75rem 0 0; }
+    .focus-card .tag { margin-top: auto; padding-top: 1rem; color: #168175; text-transform: uppercase; letter-spacing: .1em; font-size: .69rem; font-weight: 800; }
+    .lifespan { background: var(--white); }
+    .lifespan-layout { display: grid; grid-template-columns: .8fr 1.2fr; gap: 4.5rem; align-items: center; }
+    .life-path { position: relative; padding: 1rem 0 1rem 1.5rem; }
+    .life-path::before { content: ""; position: absolute; left: 20px; top: 36px; bottom: 36px; width: 2px; background: #d7e6dc; }
+    .life-stage { display: grid; grid-template-columns: 42px 1fr; gap: 1rem; position: relative; padding: 1rem 0; }
+    .life-dot { width: 42px; height: 42px; background: var(--mint); border: 5px solid white; outline: 1px solid #c3ddd1; border-radius: 50%; z-index: 1; }
+    .life-stage:nth-child(2) .life-dot { background: #d9eb86; }
+    .life-stage:nth-child(3) .life-dot { background: #f6b28d; }
+    .life-stage:nth-child(4) .life-dot { background: #b7cbf1; }
+    .life-stage h3 { margin: .05rem 0 .25rem; font-size: 1.08rem; }
+    .life-stage p { margin: 0; color: var(--muted); font-size: .93rem; }
+    .lifespan-note { background: var(--forest); color: white; border-radius: 24px; padding: 2rem; margin-top: 2rem; }
+    .lifespan-note strong { color: var(--lime); }
+    .study { background: var(--paper); }
+    .study-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; margin-top: 2.5rem; }
+    .study-card { border-top: 3px solid var(--forest-2); background: white; padding: 1.7rem; border-radius: 0 0 18px 18px; }
+    .study-card:nth-child(2) { border-color: #89aa37; }
+    .study-card:nth-child(3) { border-color: var(--coral); }
+    .study-number { color: #72918d; font-weight: 800; font-size: .77rem; letter-spacing: .1em; }
+    .study-card h3 { font-size: 1.3rem; line-height: 1.2; margin: .65rem 0 .7rem; }
+    .study-card p { margin: 0; color: var(--muted); }
+    .collab { background: #dcece4; }
+    .collab-top { display: grid; grid-template-columns: .8fr 1.2fr; gap: 4rem; align-items: end; }
+    .collab-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; margin-top: 2.5rem; }
+    .collab-card { padding: 1.5rem; border-radius: 18px; background: rgba(255,255,255,.72); min-height: 230px; }
+    .collab-card h3 { margin: 0 0 .65rem; font-size: 1.17rem; }
+    .collab-card p { margin: 0; color: #50676b; }
+    .collab-card a { display: inline-block; margin-top: 1rem; font-size: .9rem; font-weight: 750; color: #116e64; }
+    .team { background: var(--white); }
+    .team-layout { display: grid; grid-template-columns: .75fr 1.25fr; gap: 4rem; }
+    .team-list { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; }
+    .person { padding: 1.35rem; background: #f0f4ef; border-radius: 16px; min-height: 160px; }
+    .person-mark { width: 38px; height: 38px; border-radius: 50%; background: var(--forest); color: var(--mint); display: grid; place-items: center; font-size: .78rem; font-weight: 800; margin-bottom: 1rem; }
+    .person h3 { font-size: 1rem; line-height: 1.25; margin: 0; }
+    .person p { color: var(--muted); font-size: .84rem; margin: .45rem 0 0; }
+    .contact { background: var(--forest); color: white; padding-block: 78px; }
+    .contact-wrap { display: flex; justify-content: space-between; align-items: center; gap: 2rem; }
+    .contact h2 { color: white; max-width: 700px; }
+    .contact .section-kicker { color: var(--lime); }
+    .contact p { color: #d2e4df; max-width: 580px; }
+    .contact-link { flex: 0 0 auto; background: var(--lime); color: var(--forest); text-decoration: none; font-weight: 800; padding: 1rem 1.25rem; border-radius: 999px; }
+    footer { padding-block: 24px; background: #0c262c; color: #c3d5d0; font-size: .86rem; }
+    .footer-wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+    .footer-wrap a { color: var(--mint); }
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr .85fr; min-height: 520px; }
+      .focus-grid { grid-template-columns: repeat(2,1fr); }
+      .why-grid, .lifespan-layout, .team-layout { gap: 2.5rem; }
+      .principle-row { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 700px) {
+      .container { width: min(100% - 36px, 600px); }
+      .nav { height: 68px; }
+      .nav-links { display: none; position: absolute; top: 68px; left: 0; right: 0; padding: 1rem 22px 1.4rem; background: var(--paper); border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; gap: .2rem; }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: .75rem .3rem; }
+      .nav-cta { text-align: center; margin-top: .4rem; }
+      .menu-button { display: inline-grid; place-items: center; width: 42px; height: 42px; border: 1px solid var(--line); background: transparent; color: var(--ink); border-radius: 50%; font-size: 1.3rem; cursor: pointer; }
+      .hero-grid { grid-template-columns: 1fr; gap: 2rem; padding-block: 58px 52px; }
+      .hero h1 { font-size: clamp(3.1rem, 15vw, 4.7rem); }
+      .hero-art { width: min(95%, 430px); justify-self: center; }
+      .section { padding-block: 72px; }
+      .why-grid, .lifespan-layout, .team-layout, .collab-top { grid-template-columns: 1fr; gap: 1.8rem; }
+      .research-heading { display: block; }
+      .research-heading .section-intro { margin-top: 1rem; }
+      .study-grid, .collab-grid, .team-list { grid-template-columns: 1fr; }
+      .focus-card { min-height: 0; }
+      .contact-wrap { align-items: flex-start; flex-direction: column; }
+    }
+    @media (max-width: 420px) { .focus-grid { grid-template-columns: 1fr; } .button-row { flex-direction: column; align-items: stretch; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#top" aria-label="Inclusive Futures Lab home">
+        <span class="brand-mark" aria-hidden="true">if</span>
+        <span>Inclusive Futures Lab<small>University at Albany · CEHC</small></span>
+      </a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation">☰</button>
+      <nav class="nav-links" id="primary-nav" aria-label="Main navigation">
+        <a href="#mission">Our mission</a><a href="#research">Research</a><a href="#collaborate">Collaborate</a><a href="#team">People</a><a class="nav-cta" href="#contact">Connect with us</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Technology, access &amp; belonging</span>
+          <h1>Technology should <em>open doors.</em></h1>
+          <p class="hero-copy">We explore how assistive and emerging technologies—including AI—can support people with intellectual and developmental disabilities across every stage of life.</p>
+          <div class="button-row"><a class="button button-primary" href="#research">Explore our research</a><a class="button button-ghost" href="#collaborate">Find ways to collaborate</a></div>
+        </div>
+        <div class="hero-art">
+          <svg viewBox="0 0 520 430" role="img" aria-labelledby="art-title art-desc" xmlns="http://www.w3.org/2000/svg">
+            <title id="art-title">Connected tools for communication and safer technology</title>
+            <desc id="art-desc">A communication board, a privacy shield, and wearable technology connect around a person-centered support network.</desc>
+            <defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#d2f06a"/><stop offset="1" stop-color="#9bd9c7"/></linearGradient></defs>
+            <path d="M72 230C115 140 170 86 260 104s128 59 188 5M88 254c66 99 133 120 214 83s112-46 144-97" fill="none" stroke="#91c7b4" stroke-opacity=".38" stroke-width="2" stroke-dasharray="6 8"/>
+            <circle cx="260" cy="217" r="126" fill="#1c4a4d" stroke="#7fae9f" stroke-opacity=".5"/>
+            <circle cx="260" cy="217" r="95" fill="#24575a"/>
+            <circle cx="260" cy="171" r="31" fill="url(#g)"/>
+            <path d="M200 292c4-39 27-64 60-64s56 25 60 64" fill="url(#g)"/>
+            <rect x="29" y="83" width="140" height="112" rx="19" fill="#fff"/>
+            <rect x="45" y="100" width="108" height="14" rx="7" fill="#dbe9e3"/>
+            <rect x="45" y="124" width="48" height="48" rx="12" fill="#d2f06a"/><rect x="101" y="124" width="52" height="48" rx="12" fill="#b9ead9"/>
+            <circle cx="69" cy="141" r="7" fill="#17383d"/><path d="M60 158c2-8 16-8 18 0" fill="none" stroke="#17383d" stroke-width="3" stroke-linecap="round"/><path d="M116 143h23M116 153h19" stroke="#1c4a4d" stroke-width="4" stroke-linecap="round"/>
+            <rect x="343" y="67" width="143" height="128" rx="22" fill="#f28c69"/>
+            <path d="M415 91l40 16v28c0 28-18 45-40 57-22-12-40-29-40-57v-28z" fill="#fff"/>
+            <path d="M399 135l11 11 22-25" fill="none" stroke="#1c4a4d" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="341" y="286" width="145" height="91" rx="18" fill="#d2f06a"/>
+            <rect x="364" y="306" width="91" height="51" rx="14" fill="#183f43"/>
+            <path d="M377 333c11-14 22 14 34 0s22 14 34 0" fill="none" stroke="#b9ead9" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="168" cy="339" r="17" fill="#f28c69"/><circle cx="168" cy="339" r="6" fill="#fff"/>
+            <circle cx="268" cy="57" r="11" fill="#b9ead9"/><circle cx="47" cy="271" r="8" fill="#d2f06a"/><circle cx="482" cy="245" r="10" fill="#b9ead9"/>
+            <text x="29" y="219" fill="#d9e9e4" font-size="13" font-family="system-ui" letter-spacing="1.3">COMMUNICATION</text>
+            <text x="364" y="216" fill="#d9e9e4" font-size="13" font-family="system-ui" letter-spacing="1.3">PRIVACY</text>
+            <text x="356" y="401" fill="#d9e9e4" font-size="13" font-family="system-ui" letter-spacing="1.3">EMERGING TECH</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="mission">
+      <div class="container why-grid">
+        <div><p class="section-kicker">Our mission</p><h2>People first.<br>Technology second.</h2><p class="section-intro">The Inclusive Futures Lab researches how technology can strengthen independence, communication, and quality of life—safely and ethically.</p></div>
+        <div><p class="why-aside"><strong>Access is more than having a device.</strong> It means choosing tools that fit a person's goals, abilities, communication, and everyday life—and supporting the people around them to use those tools well.</p>
+          <div class="principle-row"><div class="principle"><span>01 / Center</span><p>Start with each person's preferences and agency.</p></div><div class="principle"><span>02 / Protect</span><p>Build privacy and cybersecurity into daily practice.</p></div><div class="principle"><span>03 / Include</span><p>Make training usable for supporters and communities.</p></div></div>
+        </div>
+      </div>
+    </section>
+    <section class="section research" id="research">
+      <div class="container">
+        <div class="research-heading"><div><p class="section-kicker">Research areas</p><h2>Practical tools.<br>Thoughtful questions.</h2></div><p class="section-intro">We connect disability services research with emerging technology to understand what helps, what can go wrong, and how to improve everyday support.</p></div>
+        <div class="focus-grid">
+          <article class="focus-card"><div class="focus-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h4M7 13h10M7 16h5"/></svg></div><h3>Assistive &amp; accessible technology</h3><p>Explore communication apps, AAC, and other tools that can match a person's needs, abilities, and goals.</p><span class="tag">Access &amp; communication</span></article>
+          <article class="focus-card"><div class="focus-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3 20 6v5c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg></div><h3>Cybersecurity &amp; digital literacy</h3><p>Develop accessible ways to protect personal information, recognize scams, and build safer online habits.</p><span class="tag">Safety &amp; confidence</span></article>
+          <article class="focus-card"><div class="focus-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3a8 8 0 0 0-5 14.2V20h10v-2.8A8 8 0 0 0 12 3Z"/><path d="M9 20v1h6v-1M9 10h.01M15 10h.01M9.5 13.5c1.5 1.4 3.5 1.4 5 0"/></svg></div><h3>Ethical &amp; person-centered AI</h3><p>Examine privacy, consent, transparency, and bias when AI is used in support, education, and care.</p><span class="tag">Trust &amp; agency</span></article>
+          <article class="focus-card"><div class="focus-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="3"/><path d="M10 6h4M10 18h4M3 9v6M21 9v6"/></svg></div><h3>Emerging technology</h3><p>Evaluate tools such as VR/AR, smart glasses, and wearables for accessibility, usefulness, and safety.</p><span class="tag">New possibilities</span></article>
+        </div>
+      </div>
+    </section>
+    <section class="section lifespan" id="lifespan">
+      <div class="container lifespan-layout">
+        <div><p class="section-kicker">A whole-life view</p><h2>Support should grow with you.</h2><p class="section-intro">Technology needs change over time. We study safe and accessible practices from early childhood through later life, in the settings where people learn, work, connect, and receive support.</p><div class="lifespan-note"><strong>One person, many chapters.</strong><br>Good support respects the individual's goals at each stage and adapts as those goals change.</div></div>
+        <div class="life-path" aria-label="Examples of life stages the lab considers">
+          <div class="life-stage"><span class="life-dot" aria-hidden="true"></span><div><h3>Early intervention &amp; school years</h3><p>Accessible communication, learning tools, and safe digital routines.</p></div></div>
+          <div class="life-stage"><span class="life-dot" aria-hidden="true"></span><div><h3>Transition to adulthood</h3><p>Building choice, confidence, and technology skills for new environments.</p></div></div>
+          <div class="life-stage"><span class="life-dot" aria-hidden="true"></span><div><h3>Employment &amp; day services</h3><p>Helping staff and families support technology use in everyday practice.</p></div></div>
+          <div class="life-stage"><span class="life-dot" aria-hidden="true"></span><div><h3>Aging &amp; later life</h3><p>Considering changing access needs, privacy, and ongoing connection.</p></div></div>
+        </div>
+      </div>
+    </section>
+    <section class="section study">
+      <div class="container"><p class="section-kicker">What we want to learn</p><h2>Research that reaches daily life.</h2><p class="section-intro">The lab's work focuses on questions that can improve training, technology choices, and support practices.</p>
+        <div class="study-grid"><article class="study-card"><span class="study-number">TRAINING &amp; TRANSFER</span><h3>What do supporters take into practice?</h3><p>Develop practical training for direct support professionals, teachers, families, and staff. Study how they use what they learn with the people they support.</p></article><article class="study-card"><span class="study-number">SAFE USE ACROSS LIFE</span><h3>What guidance fits each stage?</h3><p>Design digital literacy and cybersecurity guidance that reflects the needs of children, adults, and older adults with IDD.</p></article><article class="study-card"><span class="study-number">ETHICAL AI</span><h3>How do we protect choice and trust?</h3><p>Identify clear practices for privacy, consent, transparency, and bias when AI enters disability services.</p></article></div>
+      </div>
+    </section>
+    <section class="section collab" id="collaborate">
+      <div class="container"><div class="collab-top"><div><p class="section-kicker">Work with us</p><h2>Better work happens together.</h2></div><p class="section-intro">We welcome partners who want to build and evaluate technology practices alongside people with IDD and the communities that support them.</p></div>
+        <div class="collab-grid"><article class="collab-card"><h3>UAlbany research labs</h3><p>Collaborate on training, assistive technology evaluation, everyday practice, privacy, consent, and cybersecurity.</p><a href="mailto:CJones-Howe@albany.edu?subject=UAlbany%20research%20collaboration">Ask about research collaboration</a></article><article class="collab-card"><h3>Schools &amp; service organizations</h3><p>Pilot accessible training and technology with the people you support and your staff.</p><a href="mailto:CJones-Howe@albany.edu?subject=School%20or%20service%20partnership">Explore a partnership</a></article><article class="collab-card"><h3>Students</h3><p>Undergraduate and graduate students interested in assistive technology, accessibility, cybersecurity, or ethical AI are welcome. No prior research experience is required.</p><a href="mailto:CJones-Howe@albany.edu?subject=Student%20research%20interest">Share your interest</a></article></div>
+      </div>
+    </section>
+    <section class="section team" id="team">
+      <div class="container team-layout"><div><p class="section-kicker">Lab members</p><h2>A team learning across disciplines.</h2><p class="section-intro">The lab brings together disability services, informatics, and cybersecurity perspectives.</p></div>
+        <div class="team-list"><article class="person"><span class="person-mark" aria-hidden="true">CJ</span><h3>Crystal Jones-Howe</h3><p>Lab Director · Adjunct Instructor, Department of Cybersecurity</p></article><article class="person"><span class="person-mark" aria-hidden="true">MC</span><h3>Maya Chen</h3><p>Ph.D. student · Informatics</p></article><article class="person"><span class="person-mark" aria-hidden="true">JR</span><h3>Jordan Rivera</h3><p>Undergraduate student · Cybersecurity</p></article></div>
+      </div>
+    </section>
+    <section class="contact" id="contact"><div class="container contact-wrap"><div><p class="section-kicker">Start a conversation</p><h2>Let's make technology work for more people.</h2><p>Share a research idea, ask about student opportunities, or start a conversation about partnership.</p></div><a class="contact-link" href="mailto:CJones-Howe@albany.edu">Email the lab director</a></div></section>
+  </main>
+  <footer><div class="container footer-wrap"><span>Inclusive Futures Lab · University at Albany · CEHC</span><span>Location: Online · <a href="mailto:CJones-Howe@albany.edu">CJones-Howe@albany.edu</a></span></div></footer>
+  <script>
+    const menu = document.querySelector('.menu-button');
+    const nav = document.querySelector('#primary-nav');
+    menu.addEventListener('click', () => {
+      const open = menu.getAttribute('aria-expanded') === 'true';
+      menu.setAttribute('aria-expanded', String(!open));
+      menu.setAttribute('aria-label', open ? 'Open navigation' : 'Close navigation');
+      nav.classList.toggle('open', !open);
+    });
+    nav.addEventListener('click', (event) => {
+      if (event.target.closest('a')) {
+        nav.classList.remove('open');
+        menu.setAttribute('aria-expanded', 'false');
+        menu.setAttribute('aria-label', 'Open navigation');
+      }
+    });
+  </script>
+</body>
+</html>
