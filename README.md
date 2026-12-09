@@ -1,18 +1,22 @@
 # SecurityPlus AI Lab website
 
-A responsive CYBR 201 course project focused on zyBooks Chapter 10: Application Attacks.
+A responsive, image-led CYBR 201 course website that brings together all four assignment areas:
 
-The site summarizes the chapter's core sections (10.1–10.4) and optional extensions (10.5–10.8), then pairs each attack family with defensive practices and OWASP references.
+1. Introduction to Security: Social Engineering
+2. Network Attacks and Secure Network Protocols
+3. Application Attacks
+4. Secure Application Development
 
-## Preview locally
+The ZyBooks roadmap includes Chapter 10 sections 10.1–10.10 and Chapter 12 sections 12.1–12.9, including optional material and walkthrough labs shown in the course screenshots.
 
-Open `index.html` in a browser.
+## Preview
 
-## Publish with GitHub Pages
+Open `index.html` in a browser. The generated cybersecurity illustrations are embedded in the page, so there are no separate image or library dependencies.
 
-1. Open **Settings → Pages**.
-2. Under **Build and deployment**, choose **Deploy from a branch**.
-3. Select the `main` branch and `/(root)`, then save.
-4. Wait for GitHub Pages to show the live URL in Pages settings.
+## GitHub Pages
 
-The page uses no external fonts, image files, or libraries.
+This repository publishes from the `main` branch at the repository root. If Pages needs to be configured, open **Settings → Pages**, choose **Deploy from a branch**, select `main` and `/(root)`, and save.
+
+## Project contact
+
+Questions about the course project can be sent to C. Jones-Howe at `CJones-Howe@albany.edu`; include `CYBR 201-7638` in the subject line.
