@@ -4,255 +4,90 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#102932">
-  <meta name="description" content="The Inclusive Futures Lab at the University at Albany researches accessible technology, cybersecurity, and ethical AI with people with intellectual and developmental disabilities and their supporters.">
-  <title>Inclusive Futures Lab | UAlbany</title>
+  <meta name="description" content="SecurityPlus AI Lab: a CYBR 201 learning site exploring application attacks and secure design from zyBooks Chapter 10.">
+  <title>SecurityPlus AI Lab | Application Security</title>
   <style>
-    :root {
-      color-scheme: light;
-      --ink: #152e35;
-      --muted: #53686c;
-      --paper: #f5f7f2;
-      --white: #fff;
-      --forest: #12343a;
-      --forest-2: #1c4a4d;
-      --mint: #b9ead9;
-      --lime: #d2f06a;
-      --coral: #f28c69;
-      --line: #d8e2dc;
-      --shadow: 0 24px 70px rgba(19, 49, 52, .14);
-      --radius: 22px;
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
-    body { margin: 0; color: var(--ink); background: var(--paper); font-size: 16px; line-height: 1.65; }
-    a { color: inherit; }
-    a:focus-visible, button:focus-visible { outline: 3px solid var(--coral); outline-offset: 4px; }
-    .skip-link { position: absolute; left: 1rem; top: -5rem; z-index: 10; background: var(--white); padding: .7rem 1rem; border-radius: 8px; }
-    .skip-link:focus { top: 1rem; }
-    .container { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
-    .site-header { position: sticky; top: 0; z-index: 5; background: rgba(245,247,242,.92); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(21,46,53,.09); }
-    .nav { height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
-    .brand { display: inline-flex; align-items: center; gap: .75rem; text-decoration: none; font-weight: 750; letter-spacing: -.03em; line-height: 1.1; }
-    .brand-mark { width: 38px; height: 38px; border-radius: 13px 13px 13px 4px; display: grid; place-items: center; background: var(--forest); color: var(--lime); font-size: 20px; }
-    .brand small { display: block; font-weight: 550; color: var(--muted); letter-spacing: .02em; font-size: .68rem; margin-top: 4px; }
-    .nav-links { display: flex; align-items: center; gap: 1.65rem; }
-    .nav-links a { font-size: .9rem; font-weight: 650; text-decoration: none; color: #3f565a; }
-    .nav-links a:hover { color: #0a7770; }
-    .nav-cta { background: var(--forest); color: var(--white) !important; padding: .7rem 1rem; border-radius: 999px; }
-    .menu-button { display: none; }
-    .hero { background: var(--forest); color: white; overflow: hidden; position: relative; }
-    .hero::before { content: ""; position: absolute; width: 590px; height: 590px; border: 1px solid rgba(185,234,217,.15); border-radius: 50%; right: -210px; top: -280px; box-shadow: 0 0 0 55px rgba(185,234,217,.025), 0 0 0 110px rgba(185,234,217,.025); }
-    .hero-grid { min-height: 590px; display: grid; grid-template-columns: 1.03fr .97fr; align-items: center; gap: 2rem; position: relative; z-index: 1; padding-block: 74px 82px; }
-    .eyebrow { display: inline-flex; gap: .55rem; align-items: center; text-transform: uppercase; letter-spacing: .16em; font-size: .76rem; font-weight: 750; }
-    .eyebrow::before { content: ""; width: 26px; height: 2px; background: var(--lime); }
-    .hero h1 { font-size: clamp(3.1rem, 6vw, 5.3rem); max-width: 680px; line-height: .99; letter-spacing: -.065em; margin: 1.3rem 0 1.4rem; }
-    .hero h1 em { color: var(--mint); font-style: normal; }
-    .hero-copy { max-width: 570px; color: #d2e4df; font-size: 1.12rem; }
-    .button-row { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2rem; }
-    .button { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: .8rem 1.15rem; border-radius: 999px; font-weight: 750; text-decoration: none; transition: transform .2s ease, background .2s ease; }
-    .button:hover { transform: translateY(-2px); }
-    .button-primary { background: var(--lime); color: var(--forest); }
-    .button-ghost { border: 1px solid rgba(255,255,255,.3); color: white; }
-    .hero-art { width: 100%; max-width: 540px; justify-self: end; }
-    .hero-art svg { display: block; width: 100%; height: auto; filter: drop-shadow(0 24px 34px rgba(0,0,0,.18)); }
-    .section { padding-block: 100px; }
-    .section-kicker { color: #18786c; font-size: .76rem; text-transform: uppercase; font-weight: 800; letter-spacing: .16em; margin: 0 0 .8rem; }
-    h2 { color: var(--ink); font-size: clamp(2.3rem, 4.6vw, 3.65rem); line-height: 1.04; letter-spacing: -.055em; margin: 0; }
-    .section-intro { max-width: 700px; color: var(--muted); font-size: 1.08rem; margin: 1.25rem 0 0; }
-    .why-grid { display: grid; grid-template-columns: .86fr 1.14fr; gap: 5rem; align-items: start; }
-    .why-aside { border-left: 2px solid var(--coral); padding: .4rem 0 .4rem 1.3rem; color: #41595d; font-size: 1.12rem; }
-    .why-aside strong { display: block; color: var(--ink); margin-bottom: .6rem; }
-    .principle-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 1rem; margin-top: 2rem; }
-    .principle { background: white; border: 1px solid var(--line); padding: 1.35rem; border-radius: 16px; min-height: 154px; }
-    .principle span { color: #168175; font-weight: 800; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; }
-    .principle p { margin: .55rem 0 0; line-height: 1.4; font-weight: 700; }
-    .research { background: #e8f0e9; }
-    .research-heading { display: flex; align-items: end; justify-content: space-between; gap: 2rem; margin-bottom: 2.5rem; }
-    .research-heading .section-intro { max-width: 410px; margin: 0; }
-    .focus-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; }
-    .focus-card { background: var(--white); border-radius: 18px; padding: 1.4rem; min-height: 290px; border: 1px solid rgba(18,52,58,.08); display: flex; flex-direction: column; }
-    .focus-icon { width: 50px; height: 50px; display: grid; place-items: center; background: #e7f5ec; color: #176d63; border-radius: 15px; margin-bottom: 1.25rem; }
-    .focus-icon svg { width: 24px; height: 24px; }
-    .focus-card h3 { margin: 0; font-size: 1.2rem; line-height: 1.2; letter-spacing: -.025em; }
-    .focus-card p { color: var(--muted); font-size: .94rem; margin: .75rem 0 0; }
-    .focus-card .tag { margin-top: auto; padding-top: 1rem; color: #168175; text-transform: uppercase; letter-spacing: .1em; font-size: .69rem; font-weight: 800; }
-    .lifespan { background: var(--white); }
-    .lifespan-layout { display: grid; grid-template-columns: .8fr 1.2fr; gap: 4.5rem; align-items: center; }
-    .life-path { position: relative; padding: 1rem 0 1rem 1.5rem; }
-    .life-path::before { content: ""; position: absolute; left: 20px; top: 36px; bottom: 36px; width: 2px; background: #d7e6dc; }
-    .life-stage { display: grid; grid-template-columns: 42px 1fr; gap: 1rem; position: relative; padding: 1rem 0; }
-    .life-dot { width: 42px; height: 42px; background: var(--mint); border: 5px solid white; outline: 1px solid #c3ddd1; border-radius: 50%; z-index: 1; }
-    .life-stage:nth-child(2) .life-dot { background: #d9eb86; }
-    .life-stage:nth-child(3) .life-dot { background: #f6b28d; }
-    .life-stage:nth-child(4) .life-dot { background: #b7cbf1; }
-    .life-stage h3 { margin: .05rem 0 .25rem; font-size: 1.08rem; }
-    .life-stage p { margin: 0; color: var(--muted); font-size: .93rem; }
-    .lifespan-note { background: var(--forest); color: white; border-radius: 24px; padding: 2rem; margin-top: 2rem; }
-    .lifespan-note strong { color: var(--lime); }
-    .study { background: var(--paper); }
-    .study-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; margin-top: 2.5rem; }
-    .study-card { border-top: 3px solid var(--forest-2); background: white; padding: 1.7rem; border-radius: 0 0 18px 18px; }
-    .study-card:nth-child(2) { border-color: #89aa37; }
-    .study-card:nth-child(3) { border-color: var(--coral); }
-    .study-number { color: #72918d; font-weight: 800; font-size: .77rem; letter-spacing: .1em; }
-    .study-card h3 { font-size: 1.3rem; line-height: 1.2; margin: .65rem 0 .7rem; }
-    .study-card p { margin: 0; color: var(--muted); }
-    .collab { background: #dcece4; }
-    .collab-top { display: grid; grid-template-columns: .8fr 1.2fr; gap: 4rem; align-items: end; }
-    .collab-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; margin-top: 2.5rem; }
-    .collab-card { padding: 1.5rem; border-radius: 18px; background: rgba(255,255,255,.72); min-height: 230px; }
-    .collab-card h3 { margin: 0 0 .65rem; font-size: 1.17rem; }
-    .collab-card p { margin: 0; color: #50676b; }
-    .collab-card a { display: inline-block; margin-top: 1rem; font-size: .9rem; font-weight: 750; color: #116e64; }
-    .team { background: var(--white); }
-    .team-layout { display: grid; grid-template-columns: .75fr 1.25fr; gap: 4rem; }
-    .team-list { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; }
-    .person { padding: 1.35rem; background: #f0f4ef; border-radius: 16px; min-height: 160px; }
-    .person-mark { width: 38px; height: 38px; border-radius: 50%; background: var(--forest); color: var(--mint); display: grid; place-items: center; font-size: .78rem; font-weight: 800; margin-bottom: 1rem; }
-    .person h3 { font-size: 1rem; line-height: 1.25; margin: 0; }
-    .person p { color: var(--muted); font-size: .84rem; margin: .45rem 0 0; }
-    .contact { background: var(--forest); color: white; padding-block: 78px; }
-    .contact-wrap { display: flex; justify-content: space-between; align-items: center; gap: 2rem; }
-    .contact h2 { color: white; max-width: 700px; }
-    .contact .section-kicker { color: var(--lime); }
-    .contact p { color: #d2e4df; max-width: 580px; }
-    .contact-link { flex: 0 0 auto; background: var(--lime); color: var(--forest); text-decoration: none; font-weight: 800; padding: 1rem 1.25rem; border-radius: 999px; }
-    footer { padding-block: 24px; background: #0c262c; color: #c3d5d0; font-size: .86rem; }
-    .footer-wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
-    .footer-wrap a { color: var(--mint); }
-    @media (max-width: 900px) {
-      .hero-grid { grid-template-columns: 1fr .85fr; min-height: 520px; }
-      .focus-grid { grid-template-columns: repeat(2,1fr); }
-      .why-grid, .lifespan-layout, .team-layout { gap: 2.5rem; }
-      .principle-row { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 700px) {
-      .container { width: min(100% - 36px, 600px); }
-      .nav { height: 68px; }
-      .nav-links { display: none; position: absolute; top: 68px; left: 0; right: 0; padding: 1rem 22px 1.4rem; background: var(--paper); border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; gap: .2rem; }
-      .nav-links.open { display: flex; }
-      .nav-links a { padding: .75rem .3rem; }
-      .nav-cta { text-align: center; margin-top: .4rem; }
-      .menu-button { display: inline-grid; place-items: center; width: 42px; height: 42px; border: 1px solid var(--line); background: transparent; color: var(--ink); border-radius: 50%; font-size: 1.3rem; cursor: pointer; }
-      .hero-grid { grid-template-columns: 1fr; gap: 2rem; padding-block: 58px 52px; }
-      .hero h1 { font-size: clamp(3.1rem, 15vw, 4.7rem); }
-      .hero-art { width: min(95%, 430px); justify-self: center; }
-      .section { padding-block: 72px; }
-      .why-grid, .lifespan-layout, .team-layout, .collab-top { grid-template-columns: 1fr; gap: 1.8rem; }
-      .research-heading { display: block; }
-      .research-heading .section-intro { margin-top: 1rem; }
-      .study-grid, .collab-grid, .team-list { grid-template-columns: 1fr; }
-      .focus-card { min-height: 0; }
-      .contact-wrap { align-items: flex-start; flex-direction: column; }
-    }
-    @media (max-width: 420px) { .focus-grid { grid-template-columns: 1fr; } .button-row { flex-direction: column; align-items: stretch; } }
-    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; } }
+    :root{--ink:#152e35;--muted:#52686c;--paper:#f5f7f2;--white:#fff;--forest:#12343a;--forest2:#1c4a4d;--mint:#b9ead9;--lime:#d2f06a;--coral:#f28c69;--line:#d8e2dc;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:82px}body{margin:0;background:var(--paper);color:var(--ink);font-size:16px;line-height:1.65}a{color:inherit}a:focus-visible,button:focus-visible{outline:3px solid var(--coral);outline-offset:4px}.wrap{width:min(1140px,calc(100% - 44px));margin:auto}.skip{position:absolute;top:-5rem;left:1rem;background:#fff;padding:.7rem 1rem;z-index:9}.skip:focus{top:1rem}
+    header{position:sticky;top:0;z-index:5;background:rgba(245,247,242,.94);backdrop-filter:blur(12px);border-bottom:1px solid rgba(21,46,53,.1)}.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:1rem}.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;font-weight:800;letter-spacing:-.03em;line-height:1.1}.mark{display:grid;place-items:center;width:38px;height:38px;border-radius:13px 13px 13px 4px;background:var(--forest);color:var(--lime);font-weight:900}.brand small{display:block;color:var(--muted);font-size:.68rem;font-weight:600;letter-spacing:.03em;margin-top:4px}.links{display:flex;align-items:center;gap:1.4rem}.links a{text-decoration:none;font-size:.9rem;font-weight:700;color:#3f565a}.links a:hover{color:#0a7770}.links .contact-link{background:var(--forest);color:#fff;padding:.65rem 1rem;border-radius:99px}.menu{display:none;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:50%;width:42px;height:42px;font-size:1.25rem}
+    .hero{background:var(--forest);color:#fff;overflow:hidden;position:relative}.hero:after{content:"";position:absolute;width:590px;height:590px;border:1px solid rgba(185,234,217,.15);border-radius:50%;right:-230px;top:-300px;box-shadow:0 0 0 55px rgba(185,234,217,.025),0 0 0 110px rgba(185,234,217,.025)}.hero-grid{min-height:550px;display:grid;grid-template-columns:1.02fr .98fr;gap:2rem;align-items:center;padding:68px 0;position:relative;z-index:1}.eyebrow,.kicker{font-size:.75rem;font-weight:850;letter-spacing:.16em;text-transform:uppercase}.eyebrow{display:inline-flex;align-items:center;gap:.55rem;color:#d2f06a}.eyebrow:before{content:"";height:2px;width:25px;background:var(--lime)}h1{font-size:clamp(3.1rem,6vw,5.3rem);line-height:.98;letter-spacing:-.065em;margin:1.3rem 0 1.2rem;max-width:690px}h1 em{font-style:normal;color:var(--mint)}.hero p{max-width:590px;color:#d2e4df;font-size:1.1rem}.actions{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.8rem}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.75rem 1.1rem;border-radius:99px;font-weight:800;text-decoration:none}.btn.primary{background:var(--lime);color:var(--forest)}.btn.secondary{border:1px solid rgba(255,255,255,.35);color:#fff}.hero-art{width:100%;max-width:540px;justify-self:end}.hero-art svg{width:100%;height:auto;display:block}
+    .section{padding:88px 0}.kicker{color:#18786c;margin:0 0 .8rem}h2{font-size:clamp(2.25rem,4.2vw,3.5rem);line-height:1.04;letter-spacing:-.055em;margin:0}h3{line-height:1.2;letter-spacing:-.025em}.intro{max-width:700px;color:var(--muted);font-size:1.06rem;margin:1rem 0 0}.intro-layout{display:grid;grid-template-columns:.86fr 1.14fr;gap:4rem;align-items:start}.note{border-left:3px solid var(--coral);padding:.35rem 0 .35rem 1.2rem;color:#40585c;font-size:1.08rem}.note strong{display:block;color:var(--ink);margin-bottom:.4rem}.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:2rem}.flow-card{position:relative;background:#fff;border:1px solid var(--line);border-radius:18px;padding:1.3rem;min-height:166px}.flow-card:not(:last-child):after{content:"";position:absolute;right:-14px;top:38px;width:16px;height:2px;background:#8bbeb0}.flow-card span{font-size:.7rem;text-transform:uppercase;letter-spacing:.12em;color:#18786c;font-weight:850}.flow-card h3{font-size:1.08rem;margin:.55rem 0}.flow-card p{margin:0;color:var(--muted);font-size:.93rem}
+    .attacks{background:#e8f0e9}.section-head{display:flex;justify-content:space-between;align-items:end;gap:2rem;margin-bottom:2rem}.section-head .intro{max-width:400px;margin:0}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.attack{background:#fff;border:1px solid rgba(18,52,58,.08);border-radius:18px;padding:1.35rem;min-height:246px;display:flex;flex-direction:column}.attack .label{color:#18786c;font-size:.69rem;font-weight:850;letter-spacing:.12em;text-transform:uppercase}.attack h3{font-size:1.15rem;margin:.7rem 0 .55rem}.attack p{color:var(--muted);font-size:.92rem;margin:0}.attack small{margin-top:auto;padding-top:1.1rem;color:#597276;font-size:.78rem;font-weight:700}
+    .defenses{background:#fff}.defense-grid{display:grid;grid-template-columns:.78fr 1.22fr;gap:4rem}.defense-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.defense{background:#f0f4ef;border-radius:16px;padding:1.25rem}.defense h3{font-size:1rem;margin:0 0 .45rem}.defense p{margin:0;color:var(--muted);font-size:.9rem}.pill{display:inline-block;background:#d9eb86;color:#244239;border-radius:99px;padding:.25rem .55rem;font-size:.68rem;font-weight:850;letter-spacing:.06em;text-transform:uppercase;margin-bottom:.7rem}
+    .focus{background:var(--forest);color:#fff}.focus h2{color:#fff}.focus .kicker{color:var(--lime)}.focus .intro{color:#d2e4df}.focus-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:2rem}.focus-card{background:#1c4a4d;border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:1.4rem}.focus-card h3{margin:.1rem 0 .65rem;color:var(--mint)}.focus-card p{margin:0;color:#d2e4df;font-size:.94rem}.number{font-size:.72rem;color:var(--lime);font-weight:850;letter-spacing:.12em}
+    .sources{background:#dcece4}.source-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:1.8rem}.source{background:rgba(255,255,255,.78);padding:1.1rem 1.2rem;border-radius:14px}.source a{font-weight:800;color:#116e64}.source p{margin:.35rem 0 0;color:var(--muted);font-size:.88rem}.contact{background:#0c262c;color:#fff;padding:54px 0}.contact-wrap{display:flex;align-items:center;justify-content:space-between;gap:2rem}.contact h2{color:#fff;font-size:clamp(2rem,3.8vw,3rem)}.contact p{color:#d2e4df;max-width:640px}.contact a{background:var(--lime);color:var(--forest);padding:.9rem 1.1rem;border-radius:99px;text-decoration:none;font-weight:850;white-space:nowrap}footer{background:#081d22;color:#c3d5d0;padding:22px 0;font-size:.85rem}.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}.foot a{color:var(--mint)}
+    @media(max-width:900px){.hero-grid{grid-template-columns:1fr .8fr}.grid{grid-template-columns:repeat(2,1fr)}.intro-layout,.defense-grid{gap:2.2rem}}
+    @media(max-width:700px){.wrap{width:calc(100% - 36px)}.nav{height:66px}.menu{display:block}.links{display:none;position:absolute;top:66px;left:0;right:0;background:var(--paper);padding:1rem 22px 1.3rem;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:.3rem}.links.open{display:flex}.links a{padding:.65rem .25rem}.links .contact-link{text-align:center}.hero-grid{grid-template-columns:1fr;padding:55px 0 42px}.hero-art{width:min(95%,430px);justify-self:center}.section{padding:68px 0}.section-head{display:block}.section-head .intro{margin-top:1rem}.intro-layout,.defense-grid{grid-template-columns:1fr;gap:1.7rem}.flow{grid-template-columns:1fr}.flow-card:not(:last-child):after{right:auto;left:26px;top:auto;bottom:-14px;width:2px;height:16px}.focus-grid,.source-grid{grid-template-columns:1fr}.contact-wrap{align-items:flex-start;flex-direction:column}}
+    @media(max-width:420px){.grid,.defense-list{grid-template-columns:1fr}.actions{flex-direction:column;align-items:stretch}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
   </style>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <div class="container nav">
-      <a class="brand" href="#top" aria-label="Inclusive Futures Lab home">
-        <span class="brand-mark" aria-hidden="true">if</span>
-        <span>Inclusive Futures Lab<small>University at Albany · CEHC</small></span>
-      </a>
-      <button class="menu-button" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation">☰</button>
-      <nav class="nav-links" id="primary-nav" aria-label="Main navigation">
-        <a href="#mission">Our mission</a><a href="#research">Research</a><a href="#collaborate">Collaborate</a><a href="#team">People</a><a class="nav-cta" href="#contact">Connect with us</a>
-      </nav>
-    </div>
-  </header>
+  <a class="skip" href="#main">Skip to content</a>
+  <header><div class="wrap nav">
+    <a class="brand" href="#top" aria-label="SecurityPlus AI Lab home"><span class="mark" aria-hidden="true">+</span><span>SecurityPlus AI Lab<small>CYBR 201 · Application Security</small></span></a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open navigation">☰</button>
+    <nav class="links" id="nav-links" aria-label="Main navigation"><a href="#overview">Overview</a><a href="#attacks">Attack map</a><a href="#defenses">Defenses</a><a href="#learning">Learning path</a><a class="contact-link" href="#contact">Contact</a></nav>
+  </div></header>
   <main id="main">
-    <section class="hero" id="top">
-      <div class="container hero-grid">
-        <div>
-          <span class="eyebrow">Technology, access &amp; belonging</span>
-          <h1>Technology should <em>open doors.</em></h1>
-          <p class="hero-copy">We explore how assistive and emerging technologies—including AI—can support people with intellectual and developmental disabilities across every stage of life.</p>
-          <div class="button-row"><a class="button button-primary" href="#research">Explore our research</a><a class="button button-ghost" href="#collaborate">Find ways to collaborate</a></div>
-        </div>
-        <div class="hero-art">
-          <svg viewBox="0 0 520 430" role="img" aria-labelledby="art-title art-desc" xmlns="http://www.w3.org/2000/svg">
-            <title id="art-title">Connected tools for communication and safer technology</title>
-            <desc id="art-desc">A communication board, a privacy shield, and wearable technology connect around a person-centered support network.</desc>
-            <defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#d2f06a"/><stop offset="1" stop-color="#9bd9c7"/></linearGradient></defs>
-            <path d="M72 230C115 140 170 86 260 104s128 59 188 5M88 254c66 99 133 120 214 83s112-46 144-97" fill="none" stroke="#91c7b4" stroke-opacity=".38" stroke-width="2" stroke-dasharray="6 8"/>
-            <circle cx="260" cy="217" r="126" fill="#1c4a4d" stroke="#7fae9f" stroke-opacity=".5"/>
-            <circle cx="260" cy="217" r="95" fill="#24575a"/>
-            <circle cx="260" cy="171" r="31" fill="url(#g)"/>
-            <path d="M200 292c4-39 27-64 60-64s56 25 60 64" fill="url(#g)"/>
-            <rect x="29" y="83" width="140" height="112" rx="19" fill="#fff"/>
-            <rect x="45" y="100" width="108" height="14" rx="7" fill="#dbe9e3"/>
-            <rect x="45" y="124" width="48" height="48" rx="12" fill="#d2f06a"/><rect x="101" y="124" width="52" height="48" rx="12" fill="#b9ead9"/>
-            <circle cx="69" cy="141" r="7" fill="#17383d"/><path d="M60 158c2-8 16-8 18 0" fill="none" stroke="#17383d" stroke-width="3" stroke-linecap="round"/><path d="M116 143h23M116 153h19" stroke="#1c4a4d" stroke-width="4" stroke-linecap="round"/>
-            <rect x="343" y="67" width="143" height="128" rx="22" fill="#f28c69"/>
-            <path d="M415 91l40 16v28c0 28-18 45-40 57-22-12-40-29-40-57v-28z" fill="#fff"/>
-            <path d="M399 135l11 11 22-25" fill="none" stroke="#1c4a4d" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-            <rect x="341" y="286" width="145" height="91" rx="18" fill="#d2f06a"/>
-            <rect x="364" y="306" width="91" height="51" rx="14" fill="#183f43"/>
-            <path d="M377 333c11-14 22 14 34 0s22 14 34 0" fill="none" stroke="#b9ead9" stroke-width="4" stroke-linecap="round"/>
-            <circle cx="168" cy="339" r="17" fill="#f28c69"/><circle cx="168" cy="339" r="6" fill="#fff"/>
-            <circle cx="268" cy="57" r="11" fill="#b9ead9"/><circle cx="47" cy="271" r="8" fill="#d2f06a"/><circle cx="482" cy="245" r="10" fill="#b9ead9"/>
-            <text x="29" y="219" fill="#d9e9e4" font-size="13" font-family="system-ui" letter-spacing="1.3">COMMUNICATION</text>
-            <text x="364" y="216" fill="#d9e9e4" font-size="13" font-family="system-ui" letter-spacing="1.3">PRIVACY</text>
-            <text x="356" y="401" fill="#d9e9e4" font-size="13" font-family="system-ui" letter-spacing="1.3">EMERGING TECH</text>
-          </svg>
-        </div>
+    <section class="hero" id="top"><div class="wrap hero-grid">
+      <div><span class="eyebrow">ZYBOOKS CHAPTER 10 · APPLICATION ATTACKS</span><h1>Understand the flaw.<br><em>Build the defense.</em></h1>
+        <p>SecurityPlus AI Lab explores how application weaknesses can expose data, accounts, and services—and how secure design can reduce that risk.</p>
+        <div class="actions"><a class="btn primary" href="#attacks">Explore attack types</a><a class="btn secondary" href="#defenses">See defensive practices</a></div>
       </div>
-    </section>
-    <section class="section" id="mission">
-      <div class="container why-grid">
-        <div><p class="section-kicker">Our mission</p><h2>People first.<br>Technology second.</h2><p class="section-intro">The Inclusive Futures Lab researches how technology can strengthen independence, communication, and quality of life—safely and ethically.</p></div>
-        <div><p class="why-aside"><strong>Access is more than having a device.</strong> It means choosing tools that fit a person's goals, abilities, communication, and everyday life—and supporting the people around them to use those tools well.</p>
-          <div class="principle-row"><div class="principle"><span>01 / Center</span><p>Start with each person's preferences and agency.</p></div><div class="principle"><span>02 / Protect</span><p>Build privacy and cybersecurity into daily practice.</p></div><div class="principle"><span>03 / Include</span><p>Make training usable for supporters and communities.</p></div></div>
-        </div>
+      <div class="hero-art"><svg viewBox="0 0 520 380" role="img" aria-labelledby="flowtitle flowdesc" xmlns="http://www.w3.org/2000/svg">
+        <title id="flowtitle">Application attack path and defensive checkpoints</title><desc id="flowdesc">Untrusted input reaches an application, a weakness may expose data or services, and defensive controls interrupt the path.</desc>
+        <defs><linearGradient id="mint" x1="0" x2="1"><stop stop-color="#d2f06a"/><stop offset="1" stop-color="#9bd9c7"/></linearGradient></defs>
+        <path d="M76 180H444" stroke="#8bbeb0" stroke-width="3" stroke-dasharray="8 8"/>
+        <rect x="22" y="104" width="132" height="144" rx="22" fill="#fff"/><circle cx="88" cy="146" r="24" fill="#d2f06a"/><path d="M78 146h20M88 136v20" stroke="#12343a" stroke-width="4" stroke-linecap="round"/><text x="42" y="199" fill="#12343a" font-size="15" font-family="system-ui" font-weight="700">UNTRUSTED</text><text x="50" y="220" fill="#52686c" font-size="13" font-family="system-ui">input / request</text>
+        <rect x="194" y="76" width="132" height="200" rx="24" fill="#f28c69"/><rect x="210" y="97" width="100" height="158" rx="14" fill="#fff"/><path d="M230 124h60M230 145h44M230 178h60M230 199h40" stroke="#b9c9c1" stroke-width="8" stroke-linecap="round"/><path d="M244 163l13-14 14 14 13-14" fill="none" stroke="#c85f43" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><text x="211" y="299" fill="#fff" font-size="13" font-family="system-ui" font-weight="700">APPLICATION FLAW</text>
+        <rect x="366" y="104" width="132" height="144" rx="22" fill="#d2f06a"/><path d="M432 122l34 14v23c0 27-15 43-34 55-19-12-34-28-34-55v-23z" fill="#12343a"/><path d="m418 159 10 10 19-22" stroke="#b9ead9" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="386" y="229" fill="#12343a" font-size="13" font-family="system-ui" font-weight="700">CONTROL</text>
+        <circle cx="178" cy="180" r="7" fill="#d2f06a"/><circle cx="342" cy="180" r="7" fill="#d2f06a"/>
+      </svg></div>
+    </div></section>
+    <section class="section" id="overview"><div class="wrap intro-layout">
+      <div><p class="kicker">The big picture</p><h2>One weak boundary can become a bigger problem.</h2><p class="intro">Application attacks take advantage of how software handles input, identity, requests, memory, and resources. Learning the pattern helps developers place controls before an issue reaches users.</p></div>
+      <div><p class="note"><strong>Think in three steps.</strong>Where does data or a request enter? Which trust boundary processes it? What could an attacker gain if the application handles it incorrectly?</p>
+        <div class="flow" aria-label="Three-step application attack path"><article class="flow-card"><span>01 · Entry</span><h3>Input or request</h3><p>A browser, API client, file, or external service supplies data.</p></article><article class="flow-card"><span>02 · Weakness</span><h3>Unsafe handling</h3><p>Missing validation, authorization, isolation, or resource limits creates an opening.</p></article><article class="flow-card"><span>03 · Impact</span><h3>Unexpected access</h3><p>Data, accounts, internal services, or application availability may be affected.</p></article></div>
       </div>
-    </section>
-    <section class="section research" id="research">
-      <div class="container">
-        <div class="research-heading"><div><p class="section-kicker">Research areas</p><h2>Practical tools.<br>Thoughtful questions.</h2></div><p class="section-intro">We connect disability services research with emerging technology to understand what helps, what can go wrong, and how to improve everyday support.</p></div>
-        <div class="focus-grid">
-          <article class="focus-card"><div class="focus-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h4M7 13h10M7 16h5"/></svg></div><h3>Assistive &amp; accessible technology</h3><p>Explore communication apps, AAC, and other tools that can match a person's needs, abilities, and goals.</p><span class="tag">Access &amp; communication</span></article>
-          <article class="focus-card"><div class="focus-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3 20 6v5c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg></div><h3>Cybersecurity &amp; digital literacy</h3><p>Develop accessible ways to protect personal information, recognize scams, and build safer online habits.</p><span class="tag">Safety &amp; confidence</span></article>
-          <article class="focus-card"><div class="focus-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3a8 8 0 0 0-5 14.2V20h10v-2.8A8 8 0 0 0 12 3Z"/><path d="M9 20v1h6v-1M9 10h.01M15 10h.01M9.5 13.5c1.5 1.4 3.5 1.4 5 0"/></svg></div><h3>Ethical &amp; person-centered AI</h3><p>Examine privacy, consent, transparency, and bias when AI is used in support, education, and care.</p><span class="tag">Trust &amp; agency</span></article>
-          <article class="focus-card"><div class="focus-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="3"/><path d="M10 6h4M10 18h4M3 9v6M21 9v6"/></svg></div><h3>Emerging technology</h3><p>Evaluate tools such as VR/AR, smart glasses, and wearables for accessibility, usefulness, and safety.</p><span class="tag">New possibilities</span></article>
-        </div>
+    </div></section>
+    <section class="section attacks" id="attacks"><div class="wrap">
+      <div class="section-head"><div><p class="kicker">Chapter 10 attack map</p><h2>Recognize the pattern.<br>Know where to defend.</h2></div><p class="intro">Core sections 10.1–10.4 introduce common application attack families. ZyBooks marks 10.5–10.8 as optional extensions.</p></div>
+      <div class="grid">
+        <article class="attack"><span class="label">10.1 · Core</span><h3>Cross-site scripting (XSS)</h3><p>Untrusted content reaches a page in a way that a browser treats as executable code.</p><small>Defensive lens: context-aware output encoding and safe DOM APIs.</small></article>
+        <article class="attack"><span class="label">10.2 · Core</span><h3>CSRF &amp; SSRF</h3><p>CSRF abuses a user's authenticated browser; SSRF abuses a server's ability to make requests.</p><small>Defensive lens: verify request intent; restrict server-side destinations and egress.</small></article>
+        <article class="attack"><span class="label">10.3 · Core</span><h3>Injection attacks</h3><p>SQL, XML, LDAP, or DLL-related input is interpreted as instructions instead of data.</p><small>Defensive lens: safe APIs, parameterization, and strict allow-lists.</small></article>
+        <article class="attack"><span class="label">10.4 · Core</span><h3>Passwords &amp; privilege</h3><p>Weak authentication or authorization boundaries can let an attacker gain or misuse access.</p><small>Defensive lens: strong authentication, least privilege, and authorization checks.</small></article>
+        <article class="attack"><span class="label">10.5 · Optional</span><h3>Memory vulnerabilities</h3><p>Buffer or integer overflows, memory leaks, and unsafe pointer use can undermine program safety.</p><small>Defensive lens: bounds-safe libraries, memory-safe patterns, and code review.</small></article>
+        <article class="attack"><span class="label">10.6 · Optional</span><h3>Replay &amp; pass the hash</h3><p>Reusing captured messages or authentication material can bypass assumptions about identity.</p><small>Defensive lens: protect credentials and use freshness and modern authentication controls.</small></article>
+        <article class="attack"><span class="label">10.7 · Optional</span><h3>Race &amp; resource exhaustion</h3><p>Timing gaps or excessive requests can produce inconsistent state or reduce availability.</p><small>Defensive lens: atomic operations, concurrency controls, and resource limits.</small></article>
+        <article class="attack"><span class="label">10.8 · Optional</span><h3>Paths, APIs &amp; SSL stripping</h3><p>Path traversal, API weaknesses, and transport downgrade attempts target boundaries around files, services, and connections.</p><small>Defensive lens: normalize paths, authorize every API action, enforce HTTPS.</small></article>
       </div>
-    </section>
-    <section class="section lifespan" id="lifespan">
-      <div class="container lifespan-layout">
-        <div><p class="section-kicker">A whole-life view</p><h2>Support should grow with you.</h2><p class="section-intro">Technology needs change over time. We study safe and accessible practices from early childhood through later life, in the settings where people learn, work, connect, and receive support.</p><div class="lifespan-note"><strong>One person, many chapters.</strong><br>Good support respects the individual's goals at each stage and adapts as those goals change.</div></div>
-        <div class="life-path" aria-label="Examples of life stages the lab considers">
-          <div class="life-stage"><span class="life-dot" aria-hidden="true"></span><div><h3>Early intervention &amp; school years</h3><p>Accessible communication, learning tools, and safe digital routines.</p></div></div>
-          <div class="life-stage"><span class="life-dot" aria-hidden="true"></span><div><h3>Transition to adulthood</h3><p>Building choice, confidence, and technology skills for new environments.</p></div></div>
-          <div class="life-stage"><span class="life-dot" aria-hidden="true"></span><div><h3>Employment &amp; day services</h3><p>Helping staff and families support technology use in everyday practice.</p></div></div>
-          <div class="life-stage"><span class="life-dot" aria-hidden="true"></span><div><h3>Aging &amp; later life</h3><p>Considering changing access needs, privacy, and ongoing connection.</p></div></div>
-        </div>
+    </div></section>
+    <section class="section defenses" id="defenses"><div class="wrap defense-grid">
+      <div><p class="kicker">Secure application habits</p><h2>Make the safe path the default.</h2><p class="intro">Security is strongest when controls match the specific boundary being protected. These practices map directly to the attack families in the chapter.</p></div>
+      <div class="defense-list">
+        <article class="defense"><span class="pill">Input / output</span><h3>Keep data as data</h3><p>Validate against expected formats; use context-aware output encoding; use parameterized database queries.</p></article>
+        <article class="defense"><span class="pill">Requests</span><h3>Check who initiated the action</h3><p>Protect state-changing requests with CSRF defenses. Restrict server-side fetches to approved destinations.</p></article>
+        <article class="defense"><span class="pill">Identity</span><h3>Verify access every time</h3><p>Use strong authentication, least privilege, and server-side authorization for each protected resource.</p></article>
+        <article class="defense"><span class="pill">Reliability</span><h3>Set safe limits</h3><p>Use memory-safe patterns, handle errors safely, and limit request size, rate, and processing time.</p></article>
+        <article class="defense"><span class="pill">Files / APIs</span><h3>Constrain the boundary</h3><p>Normalize and constrain file paths; validate API inputs and enforce access checks on every endpoint.</p></article>
+        <article class="defense"><span class="pill">Transport</span><h3>Protect the connection</h3><p>Use HTTPS consistently and prevent insecure downgrade paths for sensitive application traffic.</p></article>
       </div>
-    </section>
-    <section class="section study">
-      <div class="container"><p class="section-kicker">What we want to learn</p><h2>Research that reaches daily life.</h2><p class="section-intro">The lab's work focuses on questions that can improve training, technology choices, and support practices.</p>
-        <div class="study-grid"><article class="study-card"><span class="study-number">TRAINING &amp; TRANSFER</span><h3>What do supporters take into practice?</h3><p>Develop practical training for direct support professionals, teachers, families, and staff. Study how they use what they learn with the people they support.</p></article><article class="study-card"><span class="study-number">SAFE USE ACROSS LIFE</span><h3>What guidance fits each stage?</h3><p>Design digital literacy and cybersecurity guidance that reflects the needs of children, adults, and older adults with IDD.</p></article><article class="study-card"><span class="study-number">ETHICAL AI</span><h3>How do we protect choice and trust?</h3><p>Identify clear practices for privacy, consent, transparency, and bias when AI enters disability services.</p></article></div>
-      </div>
-    </section>
-    <section class="section collab" id="collaborate">
-      <div class="container"><div class="collab-top"><div><p class="section-kicker">Work with us</p><h2>Better work happens together.</h2></div><p class="section-intro">We welcome partners who want to build and evaluate technology practices alongside people with IDD and the communities that support them.</p></div>
-        <div class="collab-grid"><article class="collab-card"><h3>UAlbany research labs</h3><p>Collaborate on training, assistive technology evaluation, everyday practice, privacy, consent, and cybersecurity.</p><a href="mailto:CJones-Howe@albany.edu?subject=UAlbany%20research%20collaboration">Ask about research collaboration</a></article><article class="collab-card"><h3>Schools &amp; service organizations</h3><p>Pilot accessible training and technology with the people you support and your staff.</p><a href="mailto:CJones-Howe@albany.edu?subject=School%20or%20service%20partnership">Explore a partnership</a></article><article class="collab-card"><h3>Students</h3><p>Undergraduate and graduate students interested in assistive technology, accessibility, cybersecurity, or ethical AI are welcome. No prior research experience is required.</p><a href="mailto:CJones-Howe@albany.edu?subject=Student%20research%20interest">Share your interest</a></article></div>
-      </div>
-    </section>
-    <section class="section team" id="team">
-      <div class="container team-layout"><div><p class="section-kicker">Lab members</p><h2>A team learning across disciplines.</h2><p class="section-intro">The lab brings together disability services, informatics, and cybersecurity perspectives.</p></div>
-        <div class="team-list"><article class="person"><span class="person-mark" aria-hidden="true">CJ</span><h3>Crystal Jones-Howe</h3><p>Lab Director · Adjunct Instructor, Department of Cybersecurity</p></article><article class="person"><span class="person-mark" aria-hidden="true">MC</span><h3>Maya Chen</h3><p>Ph.D. student · Informatics</p></article><article class="person"><span class="person-mark" aria-hidden="true">JR</span><h3>Jordan Rivera</h3><p>Undergraduate student · Cybersecurity</p></article></div>
-      </div>
-    </section>
-    <section class="contact" id="contact"><div class="container contact-wrap"><div><p class="section-kicker">Start a conversation</p><h2>Let's make technology work for more people.</h2><p>Share a research idea, ask about student opportunities, or start a conversation about partnership.</p></div><a class="contact-link" href="mailto:CJones-Howe@albany.edu">Email the lab director</a></div></section>
+    </div></section>
+    <section class="section focus" id="learning"><div class="wrap">
+      <p class="kicker">Learning path</p><h2>From concept to secure design.</h2><p class="intro">A practical way to study each attack is to trace the input, identify the trust boundary, describe the impact, then match a defense to the cause.</p>
+      <div class="focus-grid"><article class="focus-card"><span class="number">01 / TRACE</span><h3>Find the boundary</h3><p>Follow user input, browser requests, API calls, files, and external services into the application.</p></article><article class="focus-card"><span class="number">02 / EXPLAIN</span><h3>Describe the failure</h3><p>Explain what the software trusted, what it failed to check, and what could be exposed or disrupted.</p></article><article class="focus-card"><span class="number">03 / PREVENT</span><h3>Choose a matching control</h3><p>Use a defense that addresses the root cause, then verify it with review and testing.</p></article></div>
+    </div></section>
+    <section class="section sources" id="sources"><div class="wrap"><p class="kicker">Further reading</p><h2>Defensive references</h2><p class="intro">The course topics are summarized here for learning. These OWASP guides provide defensive guidance for selected application risks.</p>
+      <div class="source-grid"><article class="source"><a href="https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html" target="_blank" rel="noopener">OWASP · Cross Site Scripting Prevention</a><p>Output encoding and safe handling of untrusted data.</p></article><article class="source"><a href="https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html" target="_blank" rel="noopener">OWASP · CSRF Prevention</a><p>Defenses for protected state-changing requests.</p></article><article class="source"><a href="https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html" target="_blank" rel="noopener">OWASP · SQL Injection Prevention</a><p>Parameterized queries and safe handling of dynamic values.</p></article><article class="source"><a href="https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html" target="_blank" rel="noopener">OWASP · SSRF Prevention</a><p>Controls for applications that make server-side requests.</p></article></div>
+    </div></section>
+    <section class="contact" id="contact"><div class="wrap contact-wrap"><div><p class="kicker" style="color:#d2f06a">CYBR 201 · CEHC</p><h2>Questions about the project?</h2><p>This course website summarizes zyBooks Chapter 10: Application Attacks. Contact the instructor with CYBR 201-7638 in the subject line.</p></div><a href="mailto:CJones-Howe@albany.edu?subject=CYBR%20201-7638">Email C. Jones-Howe</a></div></section>
   </main>
-  <footer><div class="container footer-wrap"><span>Inclusive Futures Lab · University at Albany · CEHC</span><span>Location: Online · <a href="mailto:CJones-Howe@albany.edu">CJones-Howe@albany.edu</a></span></div></footer>
+  <footer><div class="wrap foot"><span>SecurityPlus AI Lab · CYBR 201 · Fall 2026</span><span>Course reference: zyBooks Chapter 10 · <a href="#sources">Defensive sources</a></span></div></footer>
   <script>
-    const menu = document.querySelector('.menu-button');
-    const nav = document.querySelector('#primary-nav');
+    const menu = document.querySelector('.menu');
+    const nav = document.querySelector('#nav-links');
     menu.addEventListener('click', () => {
       const open = menu.getAttribute('aria-expanded') === 'true';
       menu.setAttribute('aria-expanded', String(!open));
